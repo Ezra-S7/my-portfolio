@@ -1,52 +1,22 @@
-
-import Header from "./components/Header.jsx";
-import Footer from "./components/Footer.jsx";
-import Food from "./components/Food.jsx";
-import Card from "./components/Card.jsx";
-import DreamJobCard from "./components/DreamJobCard.jsx";
-import InterestCard from "./components/InterestCard.jsx";
-import './App.css'
-import skyline from "./assets/skyline.jpg"
+import { HashRouter, Routes, Route } from 'react-router-dom'
+import Header from './components/Header'
+import Home from './pages/Home'
+import About from './pages/About'
+import Work from './pages/Work'
+import Resume from './pages/Resume'
 
 function App() {
-
-  const yourName = "Ezra";
-
-  const currentYear = 2026;
-
-  const favcolor = "blue";
-
   return (
-
-    <div>
+    <HashRouter>
       <Header />
-      <h1>Hello, React!</h1>
-
-      <h2>My name is {yourName}</h2>
-
-      <p>I'm learning React in {currentYear}.</p>
-
-      <p>This is my first React component!</p>
-
-      <p>Things I am excited about with React:</p>
-      <ul>
-        <li>Learning UX design</li>
-        <li>Building interactive interfaces</li>
-        <li>Learning React</li>
-      </ul>
-      <p>My favorite color is {favcolor}.</p>
-      <Food />
-      <img src={skyline} alt="Skyline" width="300" height="300" />
-
-      <Card />
-      <DreamJobCard />
-      <InterestCard />
-
-      <Footer />
-    </div>
-
-  );
-
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/work" element={<Work />} />
+        <Route path="/resume" element={<Resume />} />
+      </Routes>
+    </HashRouter>
+  )
 }
 
-export default App;
+export default App
